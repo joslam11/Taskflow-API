@@ -2,7 +2,13 @@ import express from "express";
 
 const app = express();
 
-// Middleware para procesar JSON
 app.use(express.json());
+
+app.get("/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "taskflow-api"
+  });
+});
 
 export default app;
